@@ -137,7 +137,7 @@ NSArray * AFQueryStringPairsFromKeyAndValue(NSString *key, id value) {
     if ([value isKindOfClass:[NSDictionary class]]) {
         NSDictionary *dictionary = value;
         // Sort dictionary keys to ensure consistent ordering in query string, which is important when deserializing potentially ambiguous sequences, such as an array of dictionaries
-        if (dictionary.count == 0) {
+        if (key && dictionary.count == 0) {
             [mutableQueryStringComponents addObject:[[AFQueryStringPair alloc] initWithField:key value:@{}]];
         }
         for (id nestedKey in [dictionary.allKeys sortedArrayUsingDescriptors:@[ sortDescriptor ]]) {
